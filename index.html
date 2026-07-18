@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue Sutr - Airbnb for Venues (Powered by SutrVerse)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       DESKTOP SIMULATOR CONTAINER
+       ========================================================================== -->
+  <div class="simulator-container">
+    
+    <!-- Left Panel: Brand presentation, simulated engine log stream & guides -->
+    <div class="simulator-sidebar">
+      <div class="brand-section">
+        <h1>Venue Sutr</h1>
+        <div class="tagline">An interactive B2C "Airbnb for venues" marketplace mock. Experience the premium customer booking flow.</div>
+      </div>
+
+      <!-- Live simulator log panel -->
+      <div class="simulation-log-panel">
+        <div class="log-header">
+          <span>Live Simulator Logs</span>
+          <span style="color: #6b7280; font-size: 0.75rem;">Engine active</span>
+        </div>
+        <div class="log-stream" id="logStream">
+          <!-- Logs will be populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Overview of the 5 folds layout -->
+      <div class="instruction-box">
+        <strong style="color: var(--gold); display: block; margin-bottom: 4px;">Explore The 5-Fold App Layout:</strong>
+        <p style="font-size: 0.75rem; margin-bottom: 2px;">• <strong>Fold 1:</strong> Immersive Media & Venue Hook</p>
+        <p style="font-size: 0.75rem; margin-bottom: 2px;">• <strong>Fold 2:</strong> Persuasive Vibe & Stacked Spaces</p>
+        <p style="font-size: 0.75rem; margin-bottom: 2px;">• <strong>Fold 3:</strong> Calendar & Availability Check</p>
+        <p style="font-size: 0.75rem; margin-bottom: 2px;">• <strong>Fold 4:</strong> Packages & Trust Guarantee</p>
+        <p style="font-size: 0.75rem;">• <strong>Fold 5:</strong> Policies Grid, Maps & Push CTA</p>
+      </div>
+    </div>
+
+    <!-- Right Panel: Smartphone frame viewport -->
+    <div class="phone-mockup-wrapper">
+      <div class="smartphone-shell">
+        
+        <!-- Smartphone Notch / Sensors -->
+        <div class="smartphone-notch"></div>
+
+        <!-- Smartphone Mock status bar -->
+        <div class="smartphone-status-bar">
+          <div class="status-time">16:32</div>
+          <div class="status-icons">
+            <span class="icon-wifi"></span>
+            <span class="icon-battery"></span>
+          </div>
+        </div>
+
+        <!-- Sticky Web App Header -->
+        <div class="app-header">
+          <button class="back-to-home-btn" id="backToHomeBtn" onclick="goBackToHomepage()" style="display: none;">◀</button>
+          <div class="header-logo" id="headerLogo">Venue Sutr</div>
+          <div class="trust-shield-badge" id="headerTrust">
+            <span style="font-size: 0.8rem;">🛡️</span> SutrVerse Trust
+          </div>
+        </div>
+
+        <!-- ==========================================================================
+             MOBILE APP VIEWPORT CONTAINER
+             ========================================================================== -->
+        <div class="app-container" id="appViewport">
+          
+          <!-- HOMEPAGE SCREEN -->
+          <div id="homepageScreen">
+            <!-- Search & Filters Card -->
+            <div class="homepage-search-card">
+              <div class="search-title">Find Your Perfect Event Space</div>
+              <form id="marketplaceSearchForm" onsubmit="searchMarketplace(event)">
+                <div class="search-row">
+                  <div class="search-field">
+                    <label for="searchDate">Date</label>
+                    <input type="date" id="searchDate" required>
+                  </div>
+                  <div class="search-field">
+                    <label for="searchGuests">Guests</label>
+                    <input type="number" id="searchGuests" placeholder="e.g. 500" min="20" required>
+                  </div>
+                </div>
+                <div class="search-row" style="margin-top: 10px;">
+                  <div class="search-field" style="flex: 1.5;">
+                    <label for="searchEventType">Event Category</label>
+                    <select id="searchEventType" required>
+                      <option value="social">Social Events (Weddings, Party)</option>
+                      <option value="corporate">Corporate Events (Retreats, Conferences)</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="search-submit-btn">Search</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Dynamic Search Results Section -->
+            <div id="searchResultsSection" style="display: none; margin-bottom: 20px;">
+              <div class="marketplace-section-title">
+                Search Results 🔍 <span onclick="clearSearchFilter()" style="font-size: 0.7rem; color: var(--gold); font-weight: 500; cursor: pointer;">Clear Filter ✕</span>
+              </div>
+              <div class="search-results-grid" id="searchResultsGrid">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Interactive Map of Filtered Options -->
+            <div class="search-map-container" id="searchMapContainer" style="display: none;">
+              <h3 class="search-title" style="font-size: 0.8rem; margin-bottom: 8px;">🗺️ Interactive Area Map</h3>
+              <p style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 10px;">Tap gold markers to view details and open venue pages.</p>
+              <div class="map-wrapper">
+                <svg viewBox="0 0 400 200" class="svg-marketplace-map">
+                  <!-- Grid Lines -->
+                  <line x1="0" y1="50" x2="400" y2="50" stroke="rgba(255,255,255,0.03)" />
+                  <line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.03)" />
+                  <line x1="0" y1="150" x2="400" y2="150" stroke="rgba(255,255,255,0.03)" />
+                  <line x1="100" y1="0" x2="100" y2="200" stroke="rgba(255,255,255,0.03)" />
+                  <line x1="200" y1="0" x2="200" y2="200" stroke="rgba(255,255,255,0.03)" />
+                  <line x1="300" y1="0" x2="300" y2="200" stroke="rgba(255,255,255,0.03)" />
+                  <path d="M50 30 Q120 10 200 40 T350 30 T380 90 T320 170 T180 160 T80 150 Z" fill="#0d0f14" stroke="#1f2235" stroke-width="2" />
+                  <g id="mapMarkersGroup"></g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Homepage Sections -->
+            <div>
+              <div class="marketplace-section-title">Available This Weekend 🗓️</div>
+              <div class="scrollable-section" id="sec-weekend">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <div>
+              <div class="marketplace-section-title">Corporate Spaces 🏢</div>
+              <div class="scrollable-section" id="sec-corporate">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <div>
+              <div class="marketplace-section-title">Social Celebrations 👥</div>
+              <div class="scrollable-section" id="sec-social">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <div>
+              <div class="marketplace-section-title">Most Booked Venues ⭐</div>
+              <div class="scrollable-section" id="sec-popular">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <div>
+              <div class="marketplace-section-title">Newly Added Venues ✨</div>
+              <div class="scrollable-section" id="sec-new">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div> <!-- /homepageScreen -->
+
+          <!-- VENUE DETAILS SCREEN -->
+          <div id="venueDetailScreen" style="display: none;">
+            
+            <!-- FOLD 1: IMMERSIVE HERO -->
+          <section class="fold-section" id="fold1">
+            <div class="hero-slider-container">
+              <!-- Slides display high-end venue photos from output -->
+              <div class="hero-slide active" style="background-image: url('Output/Diamond Lawn/gg_diamond_1_south_lavish_day.png');"></div>
+              <div class="hero-slide" style="background-image: url('Output/Covered Banquet & Dining Hall/gg_banquet_1_south_lavish_muhurtham.png');"></div>
+              <div class="hero-slide" style="background-image: url('Output/Ritual Space/gg_ritual_1_marwari_mehendi.png');"></div>
+              <div class="slider-overlay"></div>
+              <div class="slider-indicators">
+                <span class="indicator-dot active"></span>
+                <span class="indicator-dot"></span>
+                <span class="indicator-dot"></span>
+              </div>
+            </div>
+
+            <div class="hero-details-card">
+              <div class="hero-venue-type">Premium Heritage Lawns & Banquet</div>
+              <h2 class="hero-venue-title">The Grape Garden</h2>
+              
+              <div class="rating-badge">
+                <span>★ 4.9</span> <span>(142 Reviews)</span>
+              </div>
+
+              <div class="metadata-grid">
+                <div class="metadata-item">
+                  <span class="label">Location</span>
+                  <span class="value"><a href="#fold5" class="map-link">Off Sarjapur Road, BLR</a></span>
+                </div>
+                <div class="metadata-item">
+                  <span class="label">Total Capacity</span>
+                  <span class="value">100 - 1500 guests</span>
+                </div>
+              </div>
+              <button class="cta-button secondary" onclick="openModal('galleryModal')" style="width: 100%; height: 38px; margin-top: 14px; font-size: 0.78rem;">
+                📸 View Venue Photo Gallery
+              </button>
+            </div>
+          </section>
+
+          <!-- FOLD 2: AMBIANCE & SPACES -->
+          <section class="fold-section" id="fold2">
+            <h3 class="section-title">The <span>Vibe</span></h3>
+            <p class="persuasive-description">
+              Nestled on a sprawling suburban vineyard, The Grape Garden balances rustic stone aesthetics with grand luxury. Featuring majestic ancient pillars, elegant water basins, and rolling green yards, it sets a magnificent stage for unforgettable weddings, sangeets, and intimate ceremonies.
+            </p>
+            
+            <div class="highlight-badges-row">
+              <span class="highlight-badge">🍷 Vineyard Backdrop</span>
+              <span class="highlight-badge">🍲 Catering Allowed</span>
+              <span class="highlight-badge">🚗 200+ Car Valet</span>
+              <span class="highlight-badge">💒 20 Guest Rooms</span>
+            </div>
+
+            <h3 class="section-title" style="margin-top: 8px;">Explore <span>Spaces</span></h3>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Tap a space card to view bare vs luxury decorated visual modes.</p>
+            
+            <!-- Space Cards Stack (triggers bottom sheet) -->
+            <div class="space-card-stacked" data-space-index="0">
+              <div class="space-card-thumb" style="background-image: url('Input/Diamond Lawn/PXL_20260308_090114026.jpg');"></div>
+              <div class="space-card-info">
+                <div>
+                  <div class="space-card-type">Outdoor Lawn</div>
+                  <h4 class="space-card-name">Diamond Lawn</h4>
+                </div>
+                <div class="space-card-footer">
+                  <span>Capacity: 800 - 1500</span>
+                  <span class="space-card-arrow">➔</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-card-stacked" data-space-index="1">
+              <div class="space-card-thumb" style="background-image: url('Input/Covered Banquet & Dining Hall/PXL_20260308_085829852.jpg');"></div>
+              <div class="space-card-info">
+                <div>
+                  <div class="space-card-type">Indoor Banquet Hall</div>
+                  <h4 class="space-card-name">Covered Banquet & Hall</h4>
+                </div>
+                <div class="space-card-footer">
+                  <span>Capacity: 300 - 800</span>
+                  <span class="space-card-arrow">➔</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Show All Spaces Toggle Button -->
+            <button class="cta-button secondary" id="showAllSpacesBtn" onclick="toggleAllSpaces()" style="width: 100%; height: 38px; margin-top: 10px; font-size: 0.78rem;">
+              ▼ Show All Spaces
+            </button>
+
+            <!-- Hidden spaces container (reveals inline) -->
+            <div id="moreSpacesContainer" style="display: none; width: 100%; margin-top: 12px;">
+              <div class="space-card-stacked" data-space-index="2">
+                <div class="space-card-thumb" style="background-image: url('Input/Ritual Space/PXL_20260308_085907838.MP.jpg');"></div>
+                <div class="space-card-info">
+                  <div>
+                    <div class="space-card-type">Mandir Garden</div>
+                    <h4 class="space-card-name">Ritual Space</h4>
+                  </div>
+                  <div class="space-card-footer">
+                    <span>Capacity: 100 - 300</span>
+                    <span class="space-card-arrow">➔</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-card-stacked" data-space-index="3">
+                <div class="space-card-thumb" style="background-image: url('Input/Accommodation/PXL_20260308_085959241.jpg');"></div>
+                <div class="space-card-info">
+                  <div>
+                    <div class="space-card-type">Stay Suites</div>
+                    <h4 class="space-card-name">Deluxe Accommodation</h4>
+                  </div>
+                  <div class="space-card-footer">
+                    <span>20 Luxury Rooms</span>
+                    <span class="space-card-arrow">➔</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOLD 4: PACKAGES & TRUST -->
+          <section class="fold-section" id="fold4">
+            <h3 class="section-title">Explore <span>Packages</span></h3>
+            <p class="persuasive-description">Choose standard rental duration blocks to anchor your initial quote estimate.</p>
+
+            <!-- Inline check date prompt -->
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; width: 100%;">
+              <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px;">
+                Checking dates for your wedding, sangeet, or event?
+              </p>
+              <button class="cta-button primary" onclick="openModal('checkAvailabilityModal')" style="font-size: 0.72rem; height: 32px; max-width: 180px; margin: 0 auto;">
+                ✨ Check Date Availability
+              </button>
+            </div>
+
+            <!-- Packages Status Notification Badge (Hidden until user checks date) -->
+            <div id="availabilityStatusBadge" class="trust-guarantee-widget" style="display: none; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); margin-bottom: 16px; padding: 10px 14px;">
+              <span style="font-size: 1.2rem;">🟢</span>
+              <div class="trust-content">
+                <h4 class="trust-title" style="color: var(--color-available); margin: 0;" id="availabilityStatusText">Packages Available for July 15, 2026</h4>
+              </div>
+            </div>
+
+            <div class="packages-grid">
+              <!-- Duration Packages with Images -->
+              <div class="package-card" id="pkg-12h">
+                <div class="package-image-banner" style="background-image: url('Output/Ritual Space/gg_ritual_1_south_muhurtham.png');"></div>
+                <div class="package-body-content">
+                  <div class="package-header">
+                    <div class="package-duration">12-Hour Auspicious Block</div>
+                    <div class="package-pricing">
+                      <span class="rack-rate-strikethrough">₹1.5L</span>
+                      <span class="discounted-rate">₹1.2L</span>
+                    </div>
+                  </div>
+                  <div class="package-desc">Best for morning Muhurthams & lunches. Includes Ritual Space & rooms access.</div>
+                </div>
+              </div>
+
+              <div class="package-card" id="pkg-24h">
+                <div class="package-image-banner" style="background-image: url('Output/Diamond Lawn/gg_diamond_1_south_lavish_day.png');"></div>
+                <div class="package-body-content">
+                  <div class="package-header">
+                    <div class="package-duration">24-Hour Full-Day Block</div>
+                    <div class="package-pricing">
+                      <span class="rack-rate-strikethrough">₹2.8L</span>
+                      <span class="discounted-rate">₹2.2L</span>
+                    </div>
+                  </div>
+                  <div class="package-desc">Ideal for complete Wedding & Reception. Full access to Diamond Lawn, Hall and suites.</div>
+                </div>
+              </div>
+
+              <div class="package-card" id="pkg-36h">
+                <div class="package-image-banner" style="background-image: url('Output/Diamond Lawn/gg_diamond_3_north_sangeet_1773713962191.png');"></div>
+                <div class="package-body-content">
+                  <div class="package-header">
+                    <div class="package-duration">36-Hour Wedding & Sangeet</div>
+                    <div class="package-pricing">
+                      <span class="rack-rate-strikethrough">₹4.0L</span>
+                      <span class="discounted-rate">₹3.2L</span>
+                    </div>
+                  </div>
+                  <div class="package-desc">Double-session block covering Sangeet evening and Wedding morning without stress.</div>
+                </div>
+              </div>
+
+              <div class="package-card" id="pkg-48h">
+                <div class="package-image-banner" style="background-image: url('Output/Covered Banquet & Dining Hall/gg_banquet_1_south_lavish_muhurtham.png');"></div>
+                <div class="package-body-content">
+                  <div class="package-header">
+                    <div class="package-duration">48-Hour Grand Weekend Block</div>
+                    <div class="package-pricing">
+                      <span class="rack-rate-strikethrough">₹5.0L</span>
+                      <span class="discounted-rate">₹4.0L</span>
+                    </div>
+                  </div>
+                  <div class="package-desc">The ultimate grand event block. Full weekend buyout of the entire vineyard estate property.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Guarantee Banner -->
+            <div class="trust-guarantee-widget">
+              <div class="trust-badge-icon">🛡️</div>
+              <div class="trust-content">
+                <h4 class="trust-title">SutrVerse Trust Guarantee</h4>
+                <p class="trust-text">
+                  Pay a secure initial blocking fee of <strong>₹25,000</strong> to instantly reserve your date. Fully refundable if the venue declines or fails to honor commitments. Zero hassle.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOLD 5: DEALBREAKERS & MAPS -->
+          <section class="fold-section" id="fold5">
+            <h3 class="section-title">Policies <span>& Guidelines</span></h3>
+            
+            <div class="dealbreakers-grid" style="margin-bottom: 0;">
+              <div class="dealbreaker-card">
+                <span class="policy-icon">🍲</span>
+                <div class="policy-details">
+                  <span class="policy-label">Outside Food</span>
+                  <span class="policy-value yes">Allowed (Veg Only)</span>
+                </div>
+              </div>
+
+              <div class="dealbreaker-card">
+                <span class="policy-icon">🍺</span>
+                <div class="policy-details">
+                  <span class="policy-label">Alcohol</span>
+                  <span class="policy-value yes">Permitted (License)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Show All Policies Toggle Button -->
+            <button class="cta-button secondary" id="showAllPoliciesBtn" onclick="toggleAllPolicies()" style="width: 100%; height: 38px; margin-top: 10px; font-size: 0.78rem;">
+              ▼ Show All Policies
+            </button>
+
+            <!-- Hidden policies container (reveals inline) -->
+            <div id="morePoliciesContainer" style="display: none; width: 100%; margin-top: 12px;">
+              <div class="dealbreakers-grid" style="margin-bottom: 0;">
+                <div class="dealbreaker-card">
+                  <span class="policy-icon">🔊</span>
+                  <div class="policy-details">
+                    <span class="policy-label">Music Curfew</span>
+                    <span class="policy-value no">Till 11:00 PM</span>
+                  </div>
+                </div>
+
+                <div class="dealbreaker-card">
+                  <span class="policy-icon">🎆</span>
+                  <div class="policy-details">
+                    <span class="policy-label">Fireworks</span>
+                    <span class="policy-value no">Eco-Friendly Only</span>
+                  </div>
+                </div>
+
+                <div class="dealbreaker-card">
+                  <span class="policy-icon">🐾</span>
+                  <div class="policy-details">
+                    <span class="policy-label">Pet Friendly</span>
+                    <span class="policy-value yes">Outdoors Only</span>
+                  </div>
+                </div>
+
+                <div class="dealbreaker-card">
+                  <span class="policy-icon">🎨</span>
+                  <div class="policy-details">
+                    <span class="policy-label">Decoration</span>
+                    <span class="policy-value yes">Panel Vendors</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meet Your Host Section (Airbnb style) -->
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; margin-top: 24px; margin-bottom: 24px; text-align: left; width: 100%;">
+              <h3 class="section-title" style="margin-bottom: 12px; font-size: 0.9rem; text-transform: uppercase; color: var(--gold); letter-spacing: 0.5px;">Meet Your Venue Hosts</h3>
+              
+              <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 14px;">
+                <!-- Host Profile Image with initials and gold glow -->
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #1f2230 0%, #0d0f14 100%); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: 1.15rem; box-shadow: var(--gold-glow); flex-shrink: 0;">
+                  K&N
+                </div>
+                <div>
+                  <h4 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-primary);">Karan & Nandini</h4>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-top: 2px;">
+                    <span>🏡 Property Owners</span>
+                    <span style="color: var(--gold);">★</span>
+                    <span style="color: var(--gold); font-weight: 600;">Superhost</span>
+                  </div>
+                </div>
+              </div>
+
+              <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 16px;">
+                "We opened The Grape Garden to preserve our family vineyard's heritage stone architecture while offering couples an immersive, elegant retreat. We love helping guests coordinate local Marwari, South Indian, and North Indian traditional details. Our team is onsite to support your big day!"
+              </p>
+
+              <!-- Host Stats Row -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); padding: 10px 0;">
+                <div style="text-align: center;">
+                  <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Response Rate</div>
+                  <div style="font-size: 0.85rem; font-weight: 700; color: var(--color-available); margin-top: 2px;">100%</div>
+                </div>
+                <div style="text-align: center; border-left: 1px solid rgba(255,255,255,0.05);">
+                  <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Response Time</div>
+                  <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">&lt; 30 Mins</div>
+                </div>
+              </div>
+
+              <!-- Message Host Trigger Button -->
+              <button class="cta-button secondary" onclick="openModal('hostChatModal')" style="width: 100%; height: 36px; margin: 0; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                💬 Message Karan & Nandini
+              </button>
+            </div>
+
+            <h3 class="section-title">Location <span>& Map</span></h3>
+            
+            <!-- Map Container -->
+            <div class="map-embed-mock">
+              <!-- Beautiful dark themed maps placeholder vector -->
+              <svg class="map-placeholder-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160">
+                <rect width="100%" height="100%" fill="#141620"/>
+                <path d="M 0 40 Q 100 80 200 40 T 400 80" stroke="#1f2235" stroke-width="4" fill="none"/>
+                <path d="M 50 0 C 120 50 120 100 80 160" stroke="#1f2235" stroke-width="3" fill="none"/>
+                <path d="M 300 0 C 250 80 320 120 350 160" stroke="#1f2235" stroke-width="3" fill="none"/>
+                <circle cx="210" cy="50" r="8" fill="#d4af37" opacity="0.8"/>
+                <circle cx="210" cy="50" r="3" fill="#000"/>
+              </svg>
+              <div class="map-overlay-card">
+                <div class="map-address">Sy No 42/1, Off Sarjapur Road, Sompura Village, Bengaluru, Karnataka 562125</div>
+                <button class="map-navigate-btn" onclick="logEvent('User clicked Navigate Map', 'user'); alert('Opening location on Google Maps...');">Navigate</button>
+              </div>
+            </div>
+
+            <!-- Footer Powered-by SutrVerse branding -->
+            <div class="app-footer">
+              <div class="footer-logo">Venue Sutr</div>
+              <div class="footer-powered-by">Powered by SutrVerse</div>
+            </div>
+          </section>
+
+          </div> <!-- /venueDetailScreen -->
+
+        </div> <!-- /app-container -->
+
+        <!-- Persistent sticky bottom navigation CTA (single active check availability button) -->
+        <div class="sticky-cta-footer">
+          <button class="cta-button primary" onclick="openModal('checkAvailabilityModal')" id="stickyCheckBtn">
+            ✨ Check Availability for My Date
+          </button>
+        </div>
+
+        <!-- ==========================================================================
+             DYNAMIC SPACE DETAILS BOTTOM SHEET
+             ========================================================================== -->
+        <div class="bottom-sheet-overlay" id="sheetOverlay"></div>
+        <div class="bottom-sheet" id="sheet">
+          <div class="sheet-drag-handle"></div>
+          <button class="sheet-close-btn" id="sheetCloseBtn">✕</button>
+
+          <div class="sheet-body">
+            
+            <!-- Tab filters to switch visual decor setups -->
+            <div class="sheet-visuals-panel">
+              <div class="decor-selector-tabs" id="decorTabs">
+                <!-- Populated dynamically by app.js -->
+              </div>
+              <div class="sheet-image-carousel" id="sheetCarousel">
+                <!-- Images populated dynamically by app.js -->
+              </div>
+              <video id="sheetWalkthroughVideo" controls muted loop style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; position: absolute; top: 0; left: 0; z-index: 4;"></video>
+              <div class="sheet-badge-indicator" id="sheetImageBadge">Bare Space</div>
+              <div class="sheet-carousel-caption" id="sheetCarouselCaption">Empty view.</div>
+            </div>
+
+            <h3 class="sheet-space-title" id="sheetSpaceTitle">Space Name</h3>
+            <div class="sheet-space-type" id="sheetSpaceType">Space Type</div>
+
+            <!-- Specs details table -->
+            <div class="sheet-specs-grid">
+              <div class="sheet-spec-item">
+                <span class="sheet-spec-label">Capacity Range</span>
+                <span class="sheet-spec-value" id="sheetSpecCapacity">Capacity</span>
+              </div>
+              <div class="sheet-spec-item">
+                <span class="sheet-spec-label">Type</span>
+                <span class="sheet-spec-value" id="sheetSpecType">Type</span>
+              </div>
+              <div class="sheet-spec-item" style="grid-column: span 2;">
+                <span class="sheet-spec-label">Allowed Communities</span>
+                <span class="sheet-spec-value" id="sheetSpecCommunities">Communities</span>
+              </div>
+              <div class="sheet-spec-item" style="grid-column: span 2;">
+                <span class="sheet-spec-label">Best Suited For</span>
+                <span class="sheet-spec-value" id="sheetSpecEvents">Events</span>
+              </div>
+            </div>
+
+            <!-- Key points -->
+            <div class="sheet-bullets">
+              <h4 class="sheet-bullet-title">Space Highlights</h4>
+              <ul class="sheet-bullet-list" id="sheetBulletList">
+                <!-- Bullet list generated dynamically -->
+              </ul>
+            </div>
+
+            <!-- Physics rules / architectural notes -->
+            <div class="sheet-physics-box" id="sheetPhysicsNotes">
+              <!-- Spatial note generated dynamically -->
+            </div>
+
+            <!-- View next space footer navigation (scrolled inline) -->
+            <div class="sheet-footer-nav" id="nextSpaceBtn">
+              <span id="nextSpaceBtnText" style="color: var(--gold); font-weight: 700; font-family: var(--font-display); font-size: 0.85rem; cursor: pointer;">View Next Space: Covered Banquet ➔</span>
+            </div>
+
+          </div> <!-- /sheet-body -->
+        </div> <!-- /bottom-sheet -->
+
+        <!-- ==========================================================================
+             INTERACTIVE ACTION OVERLAY MODALS
+             ========================================================================== -->
+        <div class="modal-overlay" id="modalOverlay">
+          
+          <!-- Gallery Modal (70% Screen Height Overlay) -->
+          <div class="modal-sheet" id="galleryModal" style="display:none; height: 70%; max-height: 70%; border-top-left-radius: 20px; border-top-right-radius: 20px; border-top: 2px solid var(--gold);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 12px; margin-bottom: 12px;">
+              <h3 class="modal-title" style="font-size: 1.1rem; font-family: var(--font-display); font-weight: 700; color: var(--text-primary);">Grape Garden Gallery</h3>
+              <button class="modal-close-btn" onclick="closeModal()" style="font-size: 1.15rem; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 4px 8px;">✕</button>
+            </div>
+            
+            <!-- Gallery Filters (Pill Bubbles) -->
+            <div class="gallery-filter-bar" id="galleryFilters" style="padding-bottom: 12px; margin-bottom: 12px;">
+              <button class="gallery-filter-tab active" data-filter="bare">Bare Venue (Raw)</button>
+              <button class="gallery-filter-tab" data-filter="wedding">Weddings</button>
+              <button class="gallery-filter-tab" data-filter="sangeet">Sangeet & Party</button>
+              <button class="gallery-filter-tab" data-filter="reception">Reception & Feasts</button>
+              <button class="gallery-filter-tab" data-filter="haldi">Haldi & Mehendi</button>
+              <button class="gallery-filter-tab" data-filter="muhurtham">Muhurthams</button>
+              <button class="gallery-filter-tab" data-filter="welcome">Welcome & Stay</button>
+              <button class="gallery-filter-tab" data-filter="videos">Videos & Reels 🎥</button>
+            </div>
+
+            <!-- Scrollable Grid Container -->
+            <div style="overflow-y: auto; height: calc(100% - 110px); padding-bottom: 40px;">
+              <div class="gallery-grid" id="galleryGrid">
+                <!-- Dynamically populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Details Modal (Sticky CTA Layout) -->
+          <div class="modal-sheet" id="packageDetailsModal" style="display:none; height: 75%; max-height: 75%; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 10px; margin-bottom: 8px; flex-shrink: 0;">
+              <h3 class="modal-title" id="pDetailTitle">Package Details</h3>
+              <button class="modal-close-btn" onclick="closeModal()">✕</button>
+            </div>
+            
+            <!-- Stepper Indicator -->
+            <div class="wizard-stepper" id="pDetailStepper" style="flex-shrink: 0;">
+              <div class="wizard-stepper-line-bg"></div>
+              <div class="wizard-stepper-line-active" id="pDetailStepperLine"></div>
+              
+              <div class="stepper-step active" id="step-node-1">1
+                <span class="stepper-label">Spaces</span>
+              </div>
+              <div class="stepper-step" id="step-node-2">2
+                <span class="stepper-label">Meals</span>
+              </div>
+              <div class="stepper-step" id="step-node-3">3
+                <span class="stepper-label">Review</span>
+              </div>
+            </div>
+            
+            <div class="modal-body-scroll" style="overflow-y: auto; flex: 1; padding-bottom: 20px;">
+              
+              <!-- PAGE 1: Spaces & Slots -->
+              <div class="wizard-page active" id="wizard-page-1">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <span class="highlight-badge" id="pDetailPrice" style="font-size: 0.95rem; font-weight: 700; color: var(--gold); border-color: var(--gold); background: rgba(212,175,55,0.05);">-</span>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);" id="pDetailDuration">12 Hours</span>
+                </div>
+                
+                <p style="font-size: 0.8rem; color: var(--text-primary); line-height: 1.4; margin-bottom: 12px;" id="pDetailDesc">
+                  Description goes here.
+                </p>
+
+                <!-- Inline Date Checker inside Package Popup -->
+                <div id="pDetailDateSection" style="margin-bottom: 12px; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-gold); padding: 12px; border-radius: 8px;">
+                  <h4 style="font-size: 0.72rem; font-weight: 600; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Check Date Availability for this Package</h4>
+                  <div style="display: flex; gap: 8px; width: 100%; align-items: center;">
+                    <input type="date" class="form-input" id="pDetailDateVal" style="flex: 1; height: 34px; padding: 0 10px; font-size: 0.8rem; background: #1a1d26; border: 1px solid var(--border-gold); border-radius: 6px; color: #fff;">
+                    <button type="button" class="cta-button primary" onclick="checkAvailabilityInline()" style="width: auto; height: 34px; padding: 0 16px; font-size: 0.72rem; margin: 0; flex-shrink: 0;">
+                      Check
+                    </button>
+                  </div>
+                  <div id="pDetailAvailabilityBadge" style="display: none; margin-top: 8px; font-size: 0.75rem; align-items: center; gap: 6px; color: var(--color-available); font-weight: 600;">
+                    <span>🟢 Available for Booking</span>
+                  </div>
+                </div>
+
+                <!-- 1. Select Variant (Radio Cards) -->
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" style="color: var(--gold); font-size: 0.72rem; letter-spacing: 0.5px;">Select Package Variant</label>
+                  <div id="pDetailVariantContainer" style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                    <!-- Dynamically populated by app.js -->
+                  </div>
+                </div>
+
+                <!-- 2. Customize Spaces (Checkboxes) -->
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" style="color: var(--gold); font-size: 0.72rem; letter-spacing: 0.5px;">Customize Spaces (Toggle to Adjust Price)</label>
+                  <div id="pDetailSpacesContainer" style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                    <!-- Dynamically populated by app.js -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE 2: Catering & Meal Planner -->
+              <div class="wizard-page" id="wizard-page-2">
+                <div style="background: rgba(212, 175, 55, 0.05); border-left: 3px solid var(--gold); padding: 12px; border-radius: 0 8px 8px 0; margin-bottom: 16px;">
+                  <p style="font-size: 0.78rem; color: var(--text-primary); line-height: 1.4;">
+                    Configure distinct menus for each meal during your event block. Prices are calculated cumulatively based on guest size.
+                  </p>
+                </div>
+
+                <!-- Guest Size Input with selector -->
+                <div class="form-group" style="margin-bottom: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 12px;">
+                  <label class="form-label" style="color: var(--gold); font-size: 0.72rem; letter-spacing: 0.5px;">Specify Total Guests</label>
+                  <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px;">
+                    <span style="font-size: 1.1rem;">👥</span>
+                    <input type="number" class="form-input" id="pDetailGuestsInput" value="300" min="20" max="2000" style="flex: 1; height: 38px; font-size: 0.85rem;" oninput="updateCustomizedPrice()">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Guests count</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Meal Slots Container -->
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" style="color: var(--gold); font-size: 0.72rem; letter-spacing: 0.5px;">Plan Meals Schedule</label>
+                  <div id="pDetailMealsContainer" style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+                    <!-- Dynamically populated by app.js based on package type -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE 3: Final Quote Review -->
+              <div class="wizard-page" id="wizard-page-3">
+                
+                <!-- Live Quote Estimate Card -->
+                <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+                  <h4 style="font-size: 0.8rem; font-weight: 700; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">Final Quote Breakdown</h4>
+                  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.78rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-muted);">Base Package Rate:</span>
+                      <span id="breakdownBasePrice">₹1.20L</span>
+                    </div>
+                    <div id="breakdownVariantRow" style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-muted);" id="breakdownVariantName">Slot Variant Adj:</span>
+                      <span id="breakdownVariantPrice">+₹0</span>
+                    </div>
+                    <div id="breakdownSpacesRow" style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-muted);">Spaces Adjustment:</span>
+                      <span id="breakdownSpacesPrice">-₹0</span>
+                    </div>
+                    
+                    <!-- Dynamic Meals Summary Rows inside breakdown -->
+                    <div id="breakdownMealsContainer" style="display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed rgba(255,255,255,0.1); border-bottom: 1px dashed rgba(255,255,255,0.1); padding: 8px 0; display: none;">
+                      <!-- Meals items will be dynamically generated by app.js -->
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; margin-top: 4px;">
+                      <span style="color: var(--text-primary);">Total Custom Estimate:</span>
+                      <span style="color: var(--gold);" id="breakdownTotalPrice">₹1.20L</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inclusions Box -->
+                <div style="background: rgba(16, 185, 129, 0.03); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
+                  <h4 style="font-size: 0.78rem; font-weight: 600; color: var(--color-available); margin-bottom: 6px;">✔️ What is Included</h4>
+                  <ul style="font-size: 0.75rem; color: var(--text-muted); padding-left: 14px; line-height: 1.4; text-align: left;" id="pDetailInclusions">
+                    <!-- dynamically populated -->
+                  </ul>
+                </div>
+
+                <!-- Exclusions Box -->
+                <div style="background: rgba(239, 68, 68, 0.03); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
+                  <h4 style="font-size: 0.78rem; font-weight: 600; color: var(--color-booked); margin-bottom: 6px;">❌ What is NOT Included</h4>
+                  <ul style="font-size: 0.75rem; color: var(--text-muted); padding-left: 14px; line-height: 1.4; text-align: left;" id="pDetailExclusions">
+                    <!-- dynamically populated -->
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Sticky footer buttons -->
+            <div class="wizard-footer-nav" style="padding: 12px 20px 38px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); background: #11131c; flex-shrink: 0; margin-left: -20px; margin-right: -20px; display: flex; gap: 10px;">
+              <button class="cta-button secondary" id="pDetailBackBtn" style="flex: 1; height: 40px; margin: 0; display: none;" onclick="prevWizardStep()">
+                ◀ Back
+              </button>
+              <button class="cta-button primary" id="pDetailNextBtn" style="flex: 2; height: 40px; margin: 0;" onclick="nextWizardStep()">
+                Continue Step ➔
+              </button>
+              <button class="cta-button primary" id="pDetailSelectBtn" style="flex: 2; height: 40px; margin: 0; display: none;">
+                ⚡ Select & Lock Date
+              </button>
+            </div>
+          </div>
+
+          <!-- Host Chat Modal -->
+          <div class="modal-sheet" id="hostChatModal" style="display:none; height: 60%; max-height: 60%; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 12px; margin-bottom: 12px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #1a1d26; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--gold); font-weight: bold;">K&N</div>
+                <div>
+                  <h3 class="modal-title" style="font-size: 0.95rem; margin: 0; line-height: 1; text-align: left;">Message Hosts</h3>
+                  <span style="font-size: 0.65rem; color: var(--color-available); display: block; text-align: left;">🟢 Active now</span>
+                </div>
+              </div>
+              <button class="modal-close-btn" onclick="closeModal()">✕</button>
+            </div>
+            
+            <div class="modal-body-scroll" style="overflow-y: auto; flex: 1; padding-bottom: 20px; text-align: left;">
+              <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 16px;">
+                Have questions about custom catering, timing blocks, or community restrictions? Send a direct message to Karan & Nandini.
+              </p>
+              
+              <div class="modal-form-content">
+                <form id="hostChatForm">
+                  <div class="form-group">
+                    <label class="form-label" for="hostChatMessage">Your Message</label>
+                    <textarea class="form-input" id="hostChatMessage" rows="4" placeholder="Hello Karan & Nandini, we are planning a Marwari wedding for..." style="background: #1a1d26; border: 1px solid var(--border-gold); padding: 10px 12px; color: #fff; border-radius: 8px; width: 100%; outline: none; font-family: var(--font-body); font-size: 0.8rem; resize: none;" required></textarea>
+                  </div>
+                </form>
+              </div>
+              
+              <!-- Success Screen for message sent -->
+              <div class="success-screen" id="chatSuccessScreen" style="display: none; text-align: center; padding: 10px 0;">
+                <div class="success-icon">✓</div>
+                <h4 class="success-title">Message Sent!</h4>
+                <p class="success-message">
+                  Karan & Nandini have been notified. They usually reply in under 30 minutes. You will receive an SMS alert when they respond.
+                </p>
+              </div>
+            </div>
+
+            <!-- Sticky footer button -->
+            <div class="modal-footer" style="padding: 12px 20px 38px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); background: #11131c; flex-shrink: 0; margin-left: -20px; margin-right: -20px;">
+              <button class="cta-button primary" id="sendHostMsgBtn" type="button" style="width: 100%; height: 40px; margin: 0;">
+                ✉ Send Message
+              </button>
+            </div>
+          </div>
+
+          <!-- Check Availability Modal -->
+          <div class="modal-sheet" id="checkAvailabilityModal" style="display:none;">
+            <div class="modal-header">
+              <h3 class="modal-title">Check Date & Packages</h3>
+              <button class="modal-close-btn" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="modal-form-content">
+              <form id="checkForm">
+                <div class="form-group">
+                  <label class="form-label" for="checkDateVal">Target Event Date</label>
+                  <input type="date" class="form-input" id="checkDateVal" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="checkGuests">Guests Count</label>
+                  <input type="number" class="form-input" id="checkGuests" placeholder="e.g. 500" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Event Category</label>
+                  <div class="event-category-tabs">
+                    <button type="button" class="category-tab active" id="category-social-btn" onclick="switchEventCategory('social')">Social 👥</button>
+                    <button type="button" class="category-tab" id="category-corporate-btn" onclick="switchEventCategory('corporate')">Corporate 🏢</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" id="event-type-label">Select Event Type</label>
+                  <input type="hidden" id="checkCommunity" name="checkCommunity" value="Wedding" required>
+                  
+                  <!-- Social events grid -->
+                  <div class="event-types-grid" id="social-events-grid">
+                    <div class="event-type-card active" data-value="Wedding" onclick="selectEventType(this)">
+                      <span class="event-type-icon">💍</span>
+                      <span class="event-type-name">Wedding</span>
+                    </div>
+                    <div class="event-type-card" data-value="Sangeet & Party" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🎉</span>
+                      <span class="event-type-name">Sangeet & Party</span>
+                    </div>
+                    <div class="event-type-card" data-value="Haldi & Mehendi" onclick="selectEventType(this)">
+                      <span class="event-type-icon">💛</span>
+                      <span class="event-type-name">Haldi & Mehendi</span>
+                    </div>
+                    <div class="event-type-card" data-value="Muhurtham" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🪔</span>
+                      <span class="event-type-name">Muhurtham</span>
+                    </div>
+                    <div class="event-type-card" data-value="Reception & Dining" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🍽️</span>
+                      <span class="event-type-name">Reception & Dining</span>
+                    </div>
+                    <div class="event-type-card" data-value="Welcome & Stay" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🏡</span>
+                      <span class="event-type-name">Welcome & Stay</span>
+                    </div>
+                  </div>
+
+                  <!-- Corporate events grid -->
+                  <div class="event-types-grid" id="corporate-events-grid" style="display: none;">
+                    <div class="event-type-card" data-value="Corporate Retreat" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🏨</span>
+                      <span class="event-type-name">Corporate Retreat</span>
+                    </div>
+                    <div class="event-type-card" data-value="Banquet & Gala" onclick="selectEventType(this)">
+                      <span class="event-type-icon">👔</span>
+                      <span class="event-type-name">Banquet & Gala</span>
+                    </div>
+                    <div class="event-type-card" data-value="Conference" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🎤</span>
+                      <span class="event-type-name">Conference</span>
+                    </div>
+                    <div class="event-type-card" data-value="Launch" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🚀</span>
+                      <span class="event-type-name">Product Launch</span>
+                    </div>
+                    <div class="event-type-card" data-value="Team Building" onclick="selectEventType(this)">
+                      <span class="event-type-icon">⛺</span>
+                      <span class="event-type-name">Team Building</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="cta-button primary" style="width: 100%; height: 44px; margin-top: 10px;">
+                  🔍 Find Available Packages
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Request Quote Overlay -->
+          <div class="modal-sheet" id="quoteModal" style="display:none;">
+            <div class="modal-header">
+              <h3 class="modal-title">Request Quote & Visit</h3>
+              <button class="modal-close-btn" id="modalCloseBtnQ">✕</button>
+            </div>
+
+            <!-- Modal Input Form -->
+            <div class="modal-form-content">
+              <form id="quoteForm">
+                <div class="form-group">
+                  <label class="form-label" for="quoteName">Full Name</label>
+                  <input type="text" class="form-input" id="quoteName" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-row-split">
+                  <div class="form-group">
+                    <label class="form-label" for="quoteDate">Selected Date</label>
+                    <input type="date" class="form-input" id="quoteDate" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="quoteGuests">Guests Count</label>
+                    <input type="number" class="form-input" id="quoteGuests" placeholder="e.g. 500" required>
+                  </div>
+                </div>
+
+                <div class="form-row-split">
+                  <div class="form-group">
+                    <label class="form-label" for="quoteCommunity">Traditional Theme</label>
+                    <select class="form-select" id="quoteCommunity" required>
+                      <option value="South Indian Traditional">South Indian Traditional</option>
+                      <option value="North Indian Traditional">North Indian Traditional</option>
+                      <option value="Marwari Traditional">Marwari Traditional</option>
+                      <option value="Contemporary / Fusion">Contemporary / Fusion</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="quoteEvent">Event Type</label>
+                    <select class="form-select" id="quoteEvent" required>
+                      <option value="Wedding">Wedding</option>
+                      <option value="Sangeet & Party">Sangeet & Party</option>
+                      <option value="Reception & Dining">Reception & Dining</option>
+                      <option value="Haldi & Mehendi">Haldi & Mehendi</option>
+                      <option value="Muhurtham">Muhurtham</option>
+                      <option value="Welcome & Stay">Welcome & Stay</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="cta-button primary" style="width: 100%; height: 44px; margin-top: 10px;">
+                  Submit Quote Request
+                </button>
+              </form>
+            </div>
+
+            <!-- Modal Success State -->
+            <div class="success-screen">
+              <div class="success-icon">✓</div>
+              <h4 class="success-title">Request Registered</h4>
+              <p class="success-message">The venue owner has been notified. An offline quotation draft is compiling on the ledger dashboard.</p>
+              
+              <div class="success-details-card">
+                <div class="success-details-row">
+                  <span class="label">Date</span>
+                  <span class="value" id="successQDate">-</span>
+                </div>
+                <div class="success-details-row">
+                  <span class="label">Guest capacity</span>
+                  <span class="value" id="successQGuests">-</span>
+                </div>
+                <div class="success-details-row">
+                  <span class="label">Event scope</span>
+                  <span class="value" id="successQEvent">-</span>
+                </div>
+              </div>
+
+              <button class="cta-button secondary" style="width: 100%; height: 40px;" onclick="closeModal()">Close Window</button>
+            </div>
+          </div> <!-- /quoteModal -->
+
+          <!-- Block My Date Checkout Overlay -->
+          <div class="modal-sheet" id="blockModal" style="display:none;">
+            <div class="modal-header">
+              <h3 class="modal-title">Secure Date Block</h3>
+              <button class="modal-close-btn" id="modalCloseBtnB">✕</button>
+            </div>
+
+            <!-- Modal Input Form -->
+            <div class="modal-form-content">
+              <div class="checkout-details-summary">
+                <div style="font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px;">Selected Package Customizer</div>
+                <div class="summary-row" style="font-size: 0.76rem; padding: 4px 0;">
+                  <span class="label">Package:</span>
+                  <span class="value" id="checkoutPkgName" style="color: #fff; font-weight: 600;">-</span>
+                </div>
+                <div class="summary-row" style="font-size: 0.76rem; padding: 4px 0;">
+                  <span class="label">Slot Variant:</span>
+                  <span class="value" id="checkoutPkgVariant" style="color: #fff;">-</span>
+                </div>
+                <div class="summary-row" style="font-size: 0.76rem; padding: 4px 0; margin-bottom: 8px;">
+                  <span class="label">Estimated Total:</span>
+                  <span class="value" id="checkoutPkgTotal" style="color: var(--gold); font-weight: 700;">-</span>
+                </div>
+                
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-top: 8px; margin-bottom: 8px; border-top: 1px dashed rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 8px 0 4px 0;">Payment Summary</div>
+                <div class="summary-row">
+                  <span class="label">Platform Securing Deposit</span>
+                  <span class="value">₹25,000</span>
+                </div>
+                <div class="summary-row">
+                  <span class="label">SutrVerse Trust Fee</span>
+                  <span class="value" style="color: var(--color-available);">FREE</span>
+                </div>
+                <div class="summary-row total">
+                  <span class="label">Payable Amount</span>
+                  <span class="value">₹25,000</span>
+                </div>
+              </div>
+
+              <form id="blockForm">
+                <div class="form-group">
+                  <label class="form-label" for="blockName">Cardholder Name</label>
+                  <input type="text" class="form-input" id="blockName" placeholder="Enter billing name" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="blockPhone">Contact Number</label>
+                  <input type="tel" class="form-input" id="blockPhone" placeholder="Enter contact number" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="blockDate">Target Event Date</label>
+                  <input type="date" class="form-input" id="blockDate" required readonly>
+                </div>
+
+                <!-- Simulated Card Payment Fields -->
+                <div style="border-top: 1px dashed rgba(255, 255, 255, 0.1); margin-top: 16px; padding-top: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="cardNumber">Card Number</label>
+                    <input type="text" class="form-input" id="cardNumber" placeholder="4111 2222 3333 4444" pattern="[0-9\s]{13,19}" maxlength="19" required>
+                  </div>
+                  
+                  <div class="form-row-split">
+                    <div class="form-group">
+                      <label class="form-label" for="cardExpiry">Expiration Date</label>
+                      <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="cardCvv">CVV Code</label>
+                      <input type="password" class="form-input" id="cardCvv" placeholder="123" maxlength="3" pattern="[0-9]{3}" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 8px;">
+                  <label class="form-label" style="text-transform: none; display: flex; align-items: flex-start; gap: 8px; font-weight: normal; cursor: pointer; font-size: 0.7rem;">
+                    <input type="checkbox" required checked style="margin-top: 2px;">
+                    <span>I agree to SutrVerse Trust commitment & refund policy standards.</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="cta-button primary" style="width: 100%; height: 44px; margin-top: 10px;">
+                  🔒 Securely Pay ₹25,000 Deposit
+                </button>
+              </form>
+            </div>
+
+            <!-- Modal Success State -->
+            <div class="success-screen">
+              <div class="success-icon">🛡️</div>
+              <h4 class="success-title">Date Secured!</h4>
+              <p class="success-message">Initial blocking fee of ₹25,000 captured. The date is now hard-blocked on Venue Sutr platform ledger under protection.</p>
+              
+              <div class="success-details-card">
+                <div class="success-details-row">
+                  <span class="label">Client Host</span>
+                  <span class="value" id="successBName">-</span>
+                </div>
+                <div class="success-details-row">
+                  <span class="label">Blocked Date</span>
+                  <span class="value" id="successBDate">-</span>
+                </div>
+                <div class="success-details-row">
+                  <span class="label">Receipt Reference</span>
+                  <span class="value" id="successBRef">-</span>
+                </div>
+              </div>
+
+              <button class="cta-button secondary" style="width: 100%; height: 40px;" onclick="closeModal()">Return to App</button>
+            </div>
+          </div> <!-- /blockModal -->
+
+        </div> <!-- /modalOverlay -->
+
+        <!-- ==========================================================================
+             LIGHTBOX ZOOM OVERLAY
+             ========================================================================== -->
+        <div class="lightbox-overlay" id="lightboxOverlay">
+          <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+          <button class="lightbox-nav prev" id="lightboxPrevBtn">◀</button>
+          <img class="lightbox-img" id="lightboxImg" src="" alt="Zoom Image">
+          <video class="lightbox-video" id="lightboxVideo" src="" controls autoplay loop style="display: none; max-width: 90%; max-height: 80vh; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.8); outline: none; z-index: 4;"></video>
+          <button class="lightbox-nav next" id="lightboxNextBtn">▶</button>
+          <div class="lightbox-caption" id="lightboxCaption">Caption details</div>
+        </div>
+
+      </div> <!-- /smartphone-shell -->
+    </div> <!-- /phone-mockup-wrapper -->
+
+  </div> <!-- /simulator-container -->
+
+  <!-- Load JavaScript core -->
+  <script src="app.js?v=5"></script>
+</body>
+</html>
