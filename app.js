@@ -735,9 +735,12 @@ function searchMarketplace(event) {
   
   const searchDateVal = document.getElementById("searchDate").value;
   const guestsCount = parseInt(document.getElementById("searchGuests").value) || 0;
-  const category = document.getElementById("searchEventType").value;
+  const selectEl = document.getElementById("searchEventType");
+  const selectedOption = selectEl.options[selectEl.selectedIndex];
+  const category = selectedOption ? (selectedOption.getAttribute("data-category") || "social") : "social";
+  const eventVal = selectEl.value;
   
-  logEvent(`User search queries: Date: ${searchDateVal}, Guests: ${guestsCount}, Category: ${category}`, "user");
+  logEvent(`User search queries: Date: ${searchDateVal}, Guests: ${guestsCount}, Event: ${eventVal} (${category})`, "user");
   
   // Filter venues dataset based on category and capacity bounds
   const results = venuesDataset.filter(venue => {

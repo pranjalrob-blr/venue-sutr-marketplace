@@ -90,10 +90,31 @@
                 </div>
                 <div class="search-row" style="margin-top: 10px;">
                   <div class="search-field" style="flex: 1.5;">
-                    <label for="searchEventType">Event Category</label>
-                    <select id="searchEventType" required>
-                      <option value="social">Social Events (Weddings, Party)</option>
-                      <option value="corporate">Corporate Events (Retreats, Conferences)</option>
+                    <select id="searchEventType" required style="width: 100%;">
+                      <optgroup label="Social Events 👥">
+                        <option value="Wedding" data-category="social">💍 Wedding Ceremony</option>
+                        <option value="Sangeet & Party" data-category="social">🎉 Sangeet & Party</option>
+                        <option value="Haldi & Mehendi" data-category="social">💛 Haldi & Mehendi</option>
+                        <option value="Muhurtham" data-category="social">🪔 Muhurtham Altar</option>
+                        <option value="Birthday" data-category="social">🎂 Birthday Party</option>
+                        <option value="Anniversary" data-category="social">🥂 Anniversary Celebration</option>
+                        <option value="Baby Shower" data-category="social">🍼 Baby Shower</option>
+                        <option value="Engagement" data-category="social">🤝 Engagement Ceremony</option>
+                        <option value="Reception & Dining" data-category="social">🍽️ Wedding Reception</option>
+                        <option value="Welcome & Stay" data-category="social">🏡 Welcome & Bridal Stay</option>
+                      </optgroup>
+                      <optgroup label="Corporate Events 🏢">
+                        <option value="Corporate Retreat" data-category="corporate">🏨 Corporate Retreat</option>
+                        <option value="Banquet & Gala" data-category="corporate">👔 Award Banquet & Gala</option>
+                        <option value="Conference" data-category="corporate">🎤 Annual Conference</option>
+                        <option value="Launch" data-category="corporate">🚀 Product Launch Event</option>
+                        <option value="Team Building" data-category="corporate">⛺ Team Building Outing</option>
+                        <option value="Seminar" data-category="corporate">📊 Business Seminar</option>
+                        <option value="Board Meeting" data-category="corporate">💼 Executive Board Meeting</option>
+                        <option value="Workshop" data-category="corporate">🛠️ Training Workshop</option>
+                        <option value="Networking" data-category="corporate">🤝 Networking Mixer</option>
+                        <option value="Exhibition" data-category="corporate">🖼️ Trade Show Exhibition</option>
+                      </optgroup>
                     </select>
                   </div>
                   <button type="submit" class="search-submit-btn">Search</button>
@@ -880,13 +901,29 @@
                       <span class="event-type-icon">🪔</span>
                       <span class="event-type-name">Muhurtham</span>
                     </div>
+                    <div class="event-type-card" data-value="Birthday" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🎂</span>
+                      <span class="event-type-name">Birthday Party</span>
+                    </div>
+                    <div class="event-type-card" data-value="Anniversary" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🥂</span>
+                      <span class="event-type-name">Anniversary</span>
+                    </div>
+                    <div class="event-type-card" data-value="Baby Shower" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🍼</span>
+                      <span class="event-type-name">Baby Shower</span>
+                    </div>
+                    <div class="event-type-card" data-value="Engagement" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🤝</span>
+                      <span class="event-type-name">Engagement</span>
+                    </div>
                     <div class="event-type-card" data-value="Reception & Dining" onclick="selectEventType(this)">
                       <span class="event-type-icon">🍽️</span>
-                      <span class="event-type-name">Reception & Dining</span>
+                      <span class="event-type-name">Reception</span>
                     </div>
                     <div class="event-type-card" data-value="Welcome & Stay" onclick="selectEventType(this)">
                       <span class="event-type-icon">🏡</span>
-                      <span class="event-type-name">Welcome & Stay</span>
+                      <span class="event-type-name">Bridal Stay</span>
                     </div>
                   </div>
 
@@ -910,7 +947,27 @@
                     </div>
                     <div class="event-type-card" data-value="Team Building" onclick="selectEventType(this)">
                       <span class="event-type-icon">⛺</span>
-                      <span class="event-type-name">Team Building</span>
+                      <span class="event-type-name">Team Outing</span>
+                    </div>
+                    <div class="event-type-card" data-value="Seminar" onclick="selectEventType(this)">
+                      <span class="event-type-icon">📊</span>
+                      <span class="event-type-name">Seminar</span>
+                    </div>
+                    <div class="event-type-card" data-value="Board Meeting" onclick="selectEventType(this)">
+                      <span class="event-type-icon">💼</span>
+                      <span class="event-type-name">Board Meeting</span>
+                    </div>
+                    <div class="event-type-card" data-value="Workshop" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🛠️</span>
+                      <span class="event-type-name">Workshop</span>
+                    </div>
+                    <div class="event-type-card" data-value="Networking" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🤝</span>
+                      <span class="event-type-name">Networking</span>
+                    </div>
+                    <div class="event-type-card" data-value="Exhibition" onclick="selectEventType(this)">
+                      <span class="event-type-icon">🖼️</span>
+                      <span class="event-type-name">Exhibition</span>
                     </div>
                   </div>
                 </div>
@@ -1134,6 +1191,6 @@
   </div> <!-- /simulator-container -->
 
   <!-- Load JavaScript core -->
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
