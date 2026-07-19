@@ -735,18 +735,20 @@ function searchMarketplace(event) {
   
   const searchDateVal = document.getElementById("searchDate").value;
   const guestsCount = parseInt(document.getElementById("searchGuests").value) || 0;
+  const areaVal = document.getElementById("searchArea").value;
   const selectEl = document.getElementById("searchEventType");
   const selectedOption = selectEl.options[selectEl.selectedIndex];
   const category = selectedOption ? (selectedOption.getAttribute("data-category") || "social") : "social";
   const eventVal = selectEl.value;
   
-  logEvent(`User search queries: Date: ${searchDateVal}, Guests: ${guestsCount}, Event: ${eventVal} (${category})`, "user");
+  logEvent(`User search queries: Date: ${searchDateVal}, Guests: ${guestsCount}, Area: ${areaVal}, Event: ${eventVal} (${category})`, "user");
   
-  // Filter venues dataset based on category and capacity bounds
+  // Filter venues dataset based on category, capacity bounds, and area region
   const results = venuesDataset.filter(venue => {
     const categoryMatch = venue.tags.includes(category);
     const capacityMatch = (guestsCount >= venue.minCapacity && guestsCount <= venue.maxCapacity);
-    return categoryMatch && capacityMatch;
+    const areaMatch = (areaVal === "all" || venue.location.includes(areaVal));
+    return categoryMatch && capacityMatch && areaMatch;
   });
   
   // Populate results grid

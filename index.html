@@ -89,7 +89,20 @@
                   </div>
                 </div>
                 <div class="search-row" style="margin-top: 10px;">
-                  <div class="search-field" style="flex: 1.5;">
+                  <div class="search-field">
+                    <label for="searchArea">Area / Region</label>
+                    <select id="searchArea" required style="width: 100%;">
+                      <option value="all">All Areas (Bengaluru)</option>
+                      <option value="Sarjapur Road">Sarjapur Road</option>
+                      <option value="Kanakapura Road">Kanakapura Road</option>
+                      <option value="Yelahanka">Yelahanka</option>
+                      <option value="Devanahalli">Devanahalli</option>
+                      <option value="Whitefield">Whitefield</option>
+                      <option value="Electronic City">Electronic City</option>
+                    </select>
+                  </div>
+                  <div class="search-field">
+                    <label for="searchEventType">Event Category</label>
                     <select id="searchEventType" required style="width: 100%;">
                       <optgroup label="Social Events 👥">
                         <option value="Wedding" data-category="social">💍 Wedding Ceremony</option>
@@ -117,8 +130,10 @@
                       </optgroup>
                     </select>
                   </div>
-                  <button type="submit" class="search-submit-btn">Search</button>
                 </div>
+                <button type="submit" class="cta-button primary" style="width: 100%; height: 38px; margin-top: 14px; font-size: 0.8rem;">
+                  🔍 Search Venues
+                </button>
               </form>
             </div>
 
@@ -1191,6 +1206,6 @@
   </div> <!-- /simulator-container -->
 
   <!-- Load JavaScript core -->
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
